@@ -1,15 +1,14 @@
 services:
   postgres:
     image: postgres:16-alpine
-    container_name: powerfitness-postgres
     restart: unless-stopped
     environment:
       POSTGRES_DB: ${POSTGRES_DB}
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       TZ: America/Belem
-    ports:
-      - "${POSTGRES_PORT:-5432}:5432"
+    expose:
+      - "5432"
     volumes:
       - powerfitness_pgdata:/var/lib/postgresql/data
     healthcheck:
@@ -20,13 +19,12 @@ services:
 
   pgadmin:
     image: dpage/pgadmin4:8
-    container_name: powerfitness-pgadmin
     restart: unless-stopped
     environment:
       PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL}
       PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD}
-    ports:
-      - "${PGADMIN_PORT:-5050}:80"
+    expose:
+      - "80"
     depends_on:
       postgres:
         condition: service_healthy
